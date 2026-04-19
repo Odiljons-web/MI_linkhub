@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmudjon Inomjonov | Bento Portfolio</title>
+    <meta name="description" content="Mahmudjon Inomjonov - Ai Master | Premium Yechimlar">
+    
+    <!-- Shriftlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Ikonkalar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Asosiy ranglar xuddi rasmdagidek to'q va premium */
+            --bg-color: #121016; /* Juda to'q binafsha/qora aralashmasi */
+            --card-gradient: linear-gradient(145deg, #24222a 0%, #1a1820 100%);
+            --card-hover: linear-gradient(145deg, #2a2832 0%, #1e1b24 100%);
+            
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-hover: rgba(255, 255, 255, 0.1);
+            
+            /* Maxsus qutilar foni uchun qo'shimcha ranglar */
+            --card-youtube: linear-gradient(145deg, rgba(36, 17, 24, 0.8) 0%, #1a1820 100%);
+            --card-instagram: linear-gradient(145deg, rgba(34, 18, 30, 0.8) 0%, #1a1820 100%);
+            --card-telegram: linear-gradient(145deg, rgba(16, 28, 42, 0.8) 0%, #1a1820 100%);
+            --card-portfolio: linear-gradient(145deg, rgba(28, 26, 46, 0.8) 0%, #1a1820 100%);
+            --card-ads: linear-gradient(145deg, rgba(46, 30, 16, 0.8) 0%, #1a1820 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            /* Juda sokin nur foni */
+            background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.05), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.05), transparent 40%);
+        }
+
+        /* ----- BENTO GRID SISTEMASI ----- */
+        .bento-container {
+            width: 100%;
+            max-width: 1080px; /* Kattaroq va keng ko'rinish */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            grid-auto-flow: dense;
+        }
+
+        /* Qutilar dizayni */
+        .bento-card {
+            position: relative;
+            background: var(--card-gradient);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 24px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s cubic-bezier(0, 0.5, 0.2, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: scale(0.98);
+            border-color: var(--border-hover);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            background: var(--card-hover);
+            z-index: 2;
+        }
+
+        /* Turli Grid xolatlari */
+        .card-profile { grid-column: span 2; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+        .card-portfolio { grid-column: span 2; }
+
+        /* Kichik qutilar ichki joylashuvi */
+        .interaction-card {
+            min-height: 190px;
+            justify-content: space-between; /* Ikonka tepada, matn pastda */
+        }
+
+        /* Yuqori o'ng burchakdagi strelka ↗ */
+        .arrow-icon {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .bento-card:hover .arrow-icon {
+            color: var(--text-main);
+            transform: translate(3px, -3px);
+        }
+
+        /* Ikonka fon qutichasi */
+        .icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            margin-top: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ----- MAXSUS QUTILAR (Individual Backgrounds) ----- */
+        .interaction-card.youtube:hover { background: var(--card-youtube); }
+        .interaction-card.youtube:hover .icon-wrapper { background: rgba(255, 0, 0, 0.1); color: #FF0000; }
+
+        .interaction-card.instagram:hover { background: var(--card-instagram); }
+        .interaction-card.instagram:hover .icon-wrapper { background: rgba(225, 48, 108, 0.1); color: #E1306C; }
+
+        .interaction-card.telegram:hover { background: var(--card-telegram); }
+        .interaction-card.telegram:hover .icon-wrapper { background: rgba(42, 171, 238, 0.1); color: #2AABEE; }
+
+        .interaction-card.portfolio:hover { background: var(--card-portfolio); }
+        .interaction-card.portfolio:hover .icon-wrapper { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+
+        .interaction-card.ads:hover { background: var(--card-ads); }
+        .interaction-card.ads:hover .icon-wrapper { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+        .interaction-card.contact:hover { background: var(--card-hover); }
+        .interaction-card.contact:hover .icon-wrapper { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+
+        /* ----- PROFIL QUTISI (KATTA) ----- */
+        .profile-content {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            border: 2px solid rgba(86, 134, 245, 0.6);
+            object-fit: cover;
+            margin-bottom: 20px;
+            padding: 3px;
+            background: linear-gradient(135deg, rgba(86, 134, 245, 0.2), transparent);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .profile-bio {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 95%;
+        }
+
+        .tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 99px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+
+        /* Moviy dumaloq Play tugma */
+        .play-button {
+            width: 120px;
+            height: 120px;
+            background: #2596ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0; /* Siqilib ketmasligi uchun */
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            /* Ichki yorug'lik va soya effekti */
+            box-shadow: 0 0 0 10px rgba(37, 150, 255, 0.1), 0 20px 40px rgba(37, 150, 255, 0.3);
+        }
+
+        .play-button:hover {
+            transform: scale(1.05);
+            background: #1e87eb;
+        }
+        
+        .play-button i {
+            margin-left: 8px; /* Uchburchakni vizual o'rtaga saqlash */
+        }
+
+        /* Yuklanish Animatsiyasi */
+        .bento-card {
+            animation: fadeIn 0.6s ease backwards;
+        }
+        .bento-card:nth-child(1) { animation-delay: 0.1s; }
+        .bento-card:nth-child(2) { animation-delay: 0.2s; }
+        .bento-card:nth-child(3) { animation-delay: 0.3s; }
+        .bento-card:nth-child(4) { animation-delay: 0.4s; }
+        .bento-card:nth-child(5) { animation-delay: 0.5s; }
+        .bento-card:nth-child(6) { animation-delay: 0.6s; }
+        .bento-card:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ----- RESPONSIVE (Yangi Dizayn Moslashuvi) ----- */
+        @media (max-width: 900px) {
+            .bento-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card-profile { grid-column: span 2; }
+            .card-portfolio { grid-column: span 1; }
+        }
+
+        @media (max-width: 650px) {
+            .bento-container {
+                grid-template-columns: 1fr;
+            }
+            .card-profile, .card-portfolio {
+                grid-column: span 1;
+            }
+            .card-profile {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .play-button {
+                margin-top: 30px;
+                width: 80px;
+                height: 80px;
+                font-size: 1.8rem;
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bento-container">
+        
+        <!-- 1. Profil Qutisi (Katta) -->
+        <div class="bento-card card-profile">
+            <div class="profile-content">
+                <img src="avatar.jpg" alt="Mahmudjon Inomjonov" class="avatar" id="profileImage" onerror="this.src='https://ui-avatars.com/api/?name=Mahmudjon+Inomjonov&background=2596ff&color=fff&size=200'">
+                
+                <h1 class="profile-name">Mahmudjon Inomjonov</h1>
+                <!-- Bio qismi rasmdagi uslubdan ilhomlanib yozildi -->
+                <p class="profile-bio">Raqamli olamda biznesingizni parvoz qildiruvchi premium yechimlar. Shunchaki kod emas, kelajakni yozaman.</p>
+                
+                <div class="tags">
+                    <div class="tag"><i class="fa-solid fa-briefcase"></i> AI Master</div>
+                    <div class="tag"><i class="fa-solid fa-location-dot"></i> Tashkent, Uzbekistan</div>
+                </div>
+            </div>
+            
+            <!-- Rasmdagidek ko'rinadigan ko'k tugma -->
+            <div class="play-button">
+                <i class="fa-solid fa-play"></i>
+            </div>
+        </div>
+
+        <!-- 2. YouTube Blok -->
+        <a href="https://youtube.com/@creatormahmudjon?si=HKUMH6dq1TGd0Q5_" target="_blank" rel="noopener" class="bento-card interaction-card youtube">
+            <div class="icon-wrapper">
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            <div class="card-content">
+                <h2 class="card-title">YouTube</h2>
+                <p class="card-desc">Video darsliklar, vloglar hamda texnologik master-klasslar.</p>
+            </div>
+        </a>
+
+        <!-- 3. Instagram Blok -->
+        <a href="https://www.instagram.com/mahmudjon_inomjonov?igsh=dXlzdHRzMnA3N2Rr" target="_blank" rel="noopener" class="bento-card interaction-card instagram">
+            <div class="icon-wrapper">
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            <div class="card-content">
+                <h2 class="card-title">Instagram</h2>
+                <p class="card-desc">Kundalik hayot lavhalari va ilhomlantiruvchi postlar.</p>
+            </div>
+        </a>
+
+        <!-- 4. Telegram Blok -->
+        <a href="https://t.me/inomjonovblog" target="_blank" rel="noopener" class="bento-card interaction-card telegram">
+            <div class="icon-wrapper">
+                <i class="fa-brands fa-telegram"></i>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            <div class="card-content">
+                <h2 class="card-title">Telegram</h2>
+                <p class="card-desc">Dasturlash sirlari va sohadagi eng so'nggi yangiliklar.</p>
+            </div>
+        </a>
+
+        <!-- 5. YANGI: Biz ishlagan loyihalar (Portfolio) -->
+        <a href="#" class="bento-card interaction-card portfolio card-portfolio">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            <div class="card-content">
+                <h2 class="card-title">Biz ishlagan loyihalar (Portfolio)</h2>
+                <p class="card-desc">Saytingiz yoki biznesingizni san'at asariga aylantiruvchi eng sara eksklyuziv ishlarim va loyihalar jamlanmasi.</p>
+            </div>
+        </a>
+
+        <!-- 6. YANGI: Reklama -->
+        <a href="https://t.me/mahmudjonadmin" target="_blank" rel="noopener" class="bento-card interaction-card ads">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            <div class="card-content">
+                <h2 class="card-title">Reklama va Hamkorlik</h2>
+                <p class="card-desc">O'zaro manfaatli loyihalar va istiqbolli hamkorlik yechimlari.</p>
+            </div>
+        </a>
+
+        <!-- 7. Bog'lanish (Admin) -->
+        <a href="https://t.me/mahmudjonadmin" target="_blank" rel="noopener" class="bento-card interaction-card contact">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            <div class="card-content">
+                <h2 class="card-title">Aloqa (Admin)</h2>
+                <p class="card-desc">Men bilan to'g'ridan to'g'ri bog'lanish va xizmat buyurtma qilish.</p>
+            </div>
+        </a>
+
+    </div>
+
+</body>
+</html>
